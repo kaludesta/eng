@@ -1,0 +1,2481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive English Exam Mode</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+  <div id="app" class="flex-1 flex flex-col max-w-4xl w-full mx-auto px-4 py-6 sm:px-6"></div>
+
+  <script>
+    const QUESTION_BANK = [
+      // ==========================================
+      // 1. EXPRESSING PREFERENCE (IMG_20261208_175734.jpg)
+      // Q16-Q20 (MC), Q21-Q25 (Part C: Error ID), Q26-Q30 (Part D: Same Meaning)
+      // ==========================================
+      {
+        id: "pref-16",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Q16",
+        prompt: 'A: "Which do you prefer, music or sport?"\nB: "_______."',
+        options: {
+          A: "I'd prefer music than sport.",
+          B: "I'd rather music to sport.",
+          C: "I like music than sport.",
+          D: "I prefer music to sport."
+        },
+        correct: "D",
+        explanation: "The standard structure for comparing two nouns with 'prefer' is 'prefer [noun A] to [noun B]', not 'than'."
+      },
+      {
+        id: "pref-17",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Q17",
+        prompt: 'A: "Would you like to walk or take a taxi?"\nB: "I\'d prefer _____, as it is cheaper."',
+        options: {
+          A: "walk",
+          B: "to walk",
+          C: "walks",
+          D: "walked"
+        },
+        correct: "B",
+        explanation: "'Prefer' followed by an action when expressing a choice in a situation takes the to-infinitive ('to walk')."
+      },
+      {
+        id: "pref-18",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Q18",
+        prompt: 'A: "Tea or coffee?"\nB: "It doesn\'t matter. _____."',
+        options: {
+          A: "Neither is prefer.",
+          B: "I rather either.",
+          C: "Both is fine.",
+          D: "Either is fine."
+        },
+        correct: "D",
+        explanation: "'Either is fine' naturally means either option is acceptable. 'Both' requires 'are fine', and 'rather' requires 'would' and a verb."
+      },
+      {
+        id: "pref-19",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Q19",
+        prompt: 'A: "May I open the window?"\nB: "I\'d rather you _____; it\'s cold."',
+        options: {
+          A: "don't",
+          B: "won't",
+          C: "didn't",
+          D: "wouldn't"
+        },
+        correct: "C",
+        explanation: "When 'would rather' has a different subject ('you') referring to present/future preference, it uses the past subjunctive ('didn\'t')."
+      },
+      {
+        id: "pref-20",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Q20",
+        prompt: 'A: "City or village?"\nB: "I\'d rather live in a village _____ in a city."',
+        options: {
+          A: "from",
+          B: "that",
+          C: "to",
+          D: "than"
+        },
+        correct: "D",
+        explanation: "'Would rather ... than ...' is the standard structure used to express preference between two options."
+      },
+      {
+        id: "pref-21",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part C - Q21",
+        prompt: "I (A) prefer (B) reading novels (C) than (D) watching films.\nWhich part is incorrect?",
+        options: {
+          A: "(A) I",
+          B: "(B) prefer",
+          C: "(C) reading novels",
+          D: "(D) than"
+        },
+        correct: "D",
+        explanation: "'Prefer' uses 'to' when comparing two gerunds ('reading novels to watching films'), so 'than' (D) is incorrect."
+      },
+      {
+        id: "pref-22",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part C - Q22",
+        prompt: "She would (A) rather (B) to stay (C) at home (D) than go out.\nWhich part is incorrect?",
+        options: {
+          A: "(A) would",
+          B: "(B) rather",
+          C: "(C) to stay",
+          D: "(D) than go out"
+        },
+        correct: "C",
+        explanation: "'Would rather' takes a bare infinitive ('stay'), not 'to stay' (C)."
+      },
+      {
+        id: "pref-23",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part C - Q23",
+        prompt: "My parents (A) would (B) prefer (C) me study (D) medicine.\nWhich part is incorrect?",
+        options: {
+          A: "(A) would",
+          B: "(B) prefer",
+          C: "(C) me study",
+          D: "(D) medicine"
+        },
+        correct: "C",
+        explanation: "'Would prefer + object + to-infinitive' is required ('me to study'), so 'me study' (C) is incorrect."
+      },
+      {
+        id: "pref-24",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part C - Q24",
+        prompt: "I (A) would rather (B) walk (C) to school (D) than to take a bus.\nWhich part is incorrect?",
+        options: {
+          A: "(A) would rather",
+          B: "(B) walk",
+          C: "(C) to school",
+          D: "(D) than to take a bus"
+        },
+        correct: "D",
+        explanation: "Parallelism with bare infinitive 'walk' requires bare infinitive 'take a bus', not 'to take a bus' (D)."
+      },
+      {
+        id: "pref-25",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part C - Q25",
+        prompt: "Many students (A) prefer (B) studying in the library (C) than (D) at home.\nWhich part is incorrect?",
+        options: {
+          A: "(A) Many students",
+          B: "(B) prefer",
+          C: "(C) studying in the library",
+          D: "(D) than"
+        },
+        correct: "D",
+        explanation: "'Prefer' uses 'to' rather than 'than' (D) to link the contrasted options."
+      },
+      {
+        id: "pref-26",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part D - Q26",
+        prompt: '"I like tea more than coffee."\nWhich sentence has the same meaning?',
+        options: {
+          A: "I would rather tea than coffee.",
+          B: "I prefer tea to coffee.",
+          C: "I prefer tea than coffee.",
+          D: "I prefer to tea coffee."
+        },
+        correct: "B",
+        explanation: "'I prefer tea to coffee' uses the correct preposition 'to' to express liking tea more than coffee."
+      },
+      {
+        id: "pref-27",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part D - Q27",
+        prompt: '"She would rather walk than take a taxi."\nWhich sentence is closest in meaning?',
+        options: {
+          A: "She prefers walking to taking a taxi.",
+          B: "She prefers walk to take a taxi.",
+          C: "She likes taxis more than walking.",
+          D: "She prefers to walking than taxi."
+        },
+        correct: "A",
+        explanation: "'Prefer + gerund + to + gerund' ('prefers walking to taking a taxi') matches the preference for walking over taking a taxi."
+      },
+      {
+        id: "pref-28",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part D - Q28",
+        prompt: '"I would prefer not to go."\nWhich sentence has the same meaning?',
+        options: {
+          A: "I'd rather didn't go.",
+          B: "I'd rather not to go.",
+          C: "I'd not rather go.",
+          D: "I'd rather not go."
+        },
+        correct: "D",
+        explanation: "The negative form of 'would rather' with a bare infinitive is 'would rather not + verb' ('I'd rather not go')."
+      },
+      {
+        id: "pref-29",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part D - Q29",
+        prompt: '"Abebe prefers cycling to driving."\nWhich sentence has the same meaning?',
+        options: {
+          A: "Abebe would rather drive than cycle.",
+          B: "Abebe likes cycling more than driving.",
+          C: "Abebe likes driving more than cycling.",
+          D: "Abebe prefers to drive rather than cycle."
+        },
+        correct: "B",
+        explanation: "Preferring cycling to driving means Abebe likes cycling more than driving."
+      },
+      {
+        id: "pref-30",
+        section: "Expressing Preference",
+        sourceImage: "IMG_20261208_175734.jpg",
+        number: "Part D - Q30",
+        prompt: '"It would be better for me if you stayed here."\nWhich sentence has the same meaning?',
+        options: {
+          A: "I'd rather you stayed here.",
+          B: "I'd rather you to stay here.",
+          C: "I'd rather you will stay here.",
+          D: "I'd rather you staying here."
+        },
+        correct: "A",
+        explanation: "'I'd rather you stayed here' expresses a preference for someone else's action using the past form 'stayed'."
+      },
+
+      // ==========================================
+      // 2. GERUND AND INFINITIVE WORKSHEET
+      // IMG_20261208_175744.jpg (Q1-Q34) & IMG_20261208_175749.jpg (Q35-Q45)
+      // ==========================================
+      {
+        id: "ger-1",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q1",
+        prompt: "The committee postponed _____ the proposal until the financial implications had been examined.",
+        options: {
+          A: "to approve",
+          B: "approving",
+          C: "approve",
+          D: "to approving"
+        },
+        correct: "B",
+        explanation: "'Postpone' is followed by a gerund (-ing form): 'postponed approving'."
+      },
+      {
+        id: "ger-2",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q2",
+        prompt: "Mekdes distinctly remembers _____ the laboratory door, yet the key is missing.",
+        options: {
+          A: "to lock",
+          B: "lock",
+          C: "locking",
+          D: "to have lock"
+        },
+        correct: "C",
+        explanation: "'Remember + -ing' refers to recalling a past action already done ('locking' the door)."
+      },
+      {
+        id: "ger-3",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q3",
+        prompt: "Before leaving the examination hall, remember _____ your answer booklet.",
+        options: {
+          A: "submitting",
+          B: "to submit",
+          C: "submit",
+          D: "having submitted"
+        },
+        correct: "B",
+        explanation: "'Remember + to-infinitive' means not to forget to do a required action ('to submit')."
+      },
+      {
+        id: "ger-4",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q4",
+        prompt: "The witness denied _____ the confidential document, although the evidence suggested otherwise.",
+        options: {
+          A: "to take",
+          B: "taking",
+          C: "take",
+          D: "to have take"
+        },
+        correct: "B",
+        explanation: "'Deny' is followed by a gerund ('taking')."
+      },
+      {
+        id: "ger-5",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q5",
+        prompt: "I regret _____ you that your application has not been successful.",
+        options: {
+          A: "informing",
+          B: "to inform",
+          C: "inform",
+          D: "having informed"
+        },
+        correct: "B",
+        explanation: "'Regret + to-infinitive' ('to inform/tell/say') is used for giving bad or formal news."
+      },
+      {
+        id: "ger-6",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q6",
+        prompt: "After years of working as a laboratory assistant, he went on _____ a respected researcher.",
+        options: {
+          A: "becoming",
+          B: "become",
+          C: "to become",
+          D: "to becoming"
+        },
+        correct: "C",
+        explanation: "'Go on + to-infinitive' means moving on to become or do something new in a career/progression ('to become')."
+      },
+      {
+        id: "ger-7",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q7",
+        prompt: "The child stopped _____ when she noticed that everyone was watching her.",
+        options: {
+          A: "to cry",
+          B: "crying",
+          C: "cry",
+          D: "to have cried"
+        },
+        correct: "B",
+        explanation: "'Stop + -ing' means ceasing an ongoing action ('crying')."
+      },
+      {
+        id: "ger-8",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q8",
+        prompt: "On the way to the library, we stopped _____ some photocopies.",
+        options: {
+          A: "making",
+          B: "make",
+          C: "to make",
+          D: "having made"
+        },
+        correct: "C",
+        explanation: "'Stop + to-infinitive' expresses purpose: pausing one activity in order to do another ('to make')."
+      },
+      {
+        id: "ger-9",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q9",
+        prompt: "If the printer is not working, try _____ it off and on again.",
+        options: {
+          A: "to switch",
+          B: "switching",
+          C: "switch",
+          D: "to switching"
+        },
+        correct: "B",
+        explanation: "'Try + -ing' suggests experimenting with a method or action to see if it solves a problem ('switching')."
+      },
+      {
+        id: "ger-10",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q10",
+        prompt: "Despite several attempts, the technician could not manage _____ the damaged file.",
+        options: {
+          A: "recovering",
+          B: "recover",
+          C: "to recover",
+          D: "having recovered"
+        },
+        correct: "C",
+        explanation: "'Manage' (meaning succeed in doing) is followed by 'to + infinitive' ('to recover')."
+      },
+      {
+        id: "ger-11",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q11",
+        prompt: "The new policy will mean _____ some of our long-standing procedures.",
+        options: {
+          A: "to change",
+          B: "change",
+          C: "changing",
+          D: "to changing"
+        },
+        correct: "C",
+        explanation: "'Mean + -ing' means 'involve' or 'have as a consequence' ('changing')."
+      },
+      {
+        id: "ger-12",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q12",
+        prompt: "I did not mean _____ your confidence; I was only questioning the evidence.",
+        options: {
+          A: "undermining",
+          B: "undermine",
+          C: "to undermine",
+          D: "to undermining"
+        },
+        correct: "C",
+        explanation: "'Mean + to-infinitive' means 'intend' ('did not mean to undermine')."
+      },
+      {
+        id: "ger-13",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q13",
+        prompt: "The students are looking forward to _____ the results of the national examination.",
+        options: {
+          A: "receive",
+          B: "receiving",
+          C: "have received",
+          D: "be receiving"
+        },
+        correct: "B",
+        explanation: "In 'look forward to', 'to' is a preposition, requiring a gerund ('receiving')."
+      },
+      {
+        id: "ger-14",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q14",
+        prompt: "She is not accustomed to _____ in front of such a demanding audience.",
+        options: {
+          A: "speak",
+          B: "have spoken",
+          C: "speaking",
+          D: "be speak"
+        },
+        correct: "C",
+        explanation: "'Be accustomed to' ends with the preposition 'to', so it takes a gerund ('speaking')."
+      },
+      {
+        id: "ger-15",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q15",
+        prompt: "The principal objected to the students' _____ the school compound without permission.",
+        options: {
+          A: "leave",
+          B: "to leave",
+          C: "leaving",
+          D: "left"
+        },
+        correct: "C",
+        explanation: "'Object to' takes a gerund ('leaving') after the possessive/noun phrase 'the students\''."
+      },
+      {
+        id: "ger-16",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q16",
+        prompt: "The researcher is committed to _____ the participants' identities confidential.",
+        options: {
+          A: "keep",
+          B: "keeping",
+          C: "have kept",
+          D: "be keep"
+        },
+        correct: "B",
+        explanation: "'Be committed to' uses 'to' as a preposition followed by a gerund ('keeping')."
+      },
+      {
+        id: "ger-17",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q17",
+        prompt: "There is little point in _____ with someone who has already made up his mind.",
+        options: {
+          A: "to argue",
+          B: "argue",
+          C: "arguing",
+          D: "to arguing"
+        },
+        correct: "C",
+        explanation: "After the preposition 'in' in 'there is little point in...', a gerund ('arguing') is required."
+      },
+      {
+        id: "ger-18",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q18",
+        prompt: "No sooner had the lecturer entered than the students stopped _____ among themselves.",
+        options: {
+          A: "to talk",
+          B: "talking",
+          C: "talk",
+          D: "to have talked"
+        },
+        correct: "B",
+        explanation: "'Stop + -ing' means ceasing an action ('talking') when the lecturer entered."
+      },
+      {
+        id: "ger-19",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q19",
+        prompt: "The lecture was so confusing that I could not help _____ several questions.",
+        options: {
+          A: "to ask",
+          B: "asking",
+          C: "ask",
+          D: "to asking"
+        },
+        correct: "B",
+        explanation: "'Can't/could not help + -ing' means cannot avoid/resist doing something ('asking')."
+      },
+      {
+        id: "ger-20",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q20",
+        prompt: "The road needs _____ before the rainy season begins.",
+        options: {
+          A: "to repair",
+          B: "repairing",
+          C: "repair",
+          D: "to be repairing"
+        },
+        correct: "B",
+        explanation: "With a non-agent subject ('The road'), 'need + -ing' expresses a passive meaning ('repairing' = to be repaired)."
+      },
+      {
+        id: "ger-21",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q21",
+        prompt: "The students were made _____ the entire passage after they had copied it incorrectly.",
+        options: {
+          A: "rewriting",
+          B: "rewrite",
+          C: "to rewrite",
+          D: "to rewriting"
+        },
+        correct: "C",
+        explanation: "While active 'make + object' takes a bare infinitive, passive 'be made + to-infinitive' ('were made to rewrite') requires 'to'."
+      },
+      {
+        id: "ger-22",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q22",
+        prompt: "The teacher let the students _____ their own topics for the research project.",
+        options: {
+          A: "choosing",
+          B: "to choose",
+          C: "choose",
+          D: "chosen"
+        },
+        correct: "C",
+        explanation: "'Let + object + bare infinitive' is used: 'let the students choose'."
+      },
+      {
+        id: "ger-23",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q23",
+        prompt: "We watched the last candidate _____ the room and hand in the examination paper.",
+        options: {
+          A: "leaving",
+          B: "to leave",
+          C: "leave",
+          D: "left"
+        },
+        correct: "C",
+        explanation: "Perception verbs like 'watch' can take a bare infinitive ('leave' ... 'hand in') for a complete action."
+      },
+      {
+        id: "ger-24",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q24",
+        prompt: "I noticed someone _____ behind the classroom window while the lesson was in progress.",
+        options: {
+          A: "to stand",
+          B: "standing",
+          C: "stood",
+          D: "stand"
+        },
+        correct: "B",
+        explanation: "'Notice + object + -ing' ('standing') describes an action in progress during a period of time."
+      },
+      {
+        id: "ger-25",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q25",
+        prompt: "Her _____ the difficult question without any assistance impressed the examiners.",
+        options: {
+          A: "answer",
+          B: "answering",
+          C: "to answer",
+          D: "answered"
+        },
+        correct: "B",
+        explanation: "After a possessive determiner ('Her'), a gerund ('answering') functions as the head of the subject noun phrase."
+      },
+      {
+        id: "ger-26",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q26",
+        prompt: "The lecturer was surprised at _____ the assignment before the deadline.",
+        options: {
+          A: "the students' completing",
+          B: "the students to complete",
+          C: "the students completed",
+          D: "the students complete"
+        },
+        correct: "A",
+        explanation: "After the preposition 'at', a possessive + gerund ('the students\' completing') is grammatically standard."
+      },
+      {
+        id: "ger-27",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q27",
+        prompt: "I appreciate _____ me about the change in the timetable.",
+        options: {
+          A: "you informing",
+          B: "your informing",
+          C: "you to inform",
+          D: "that you informing"
+        },
+        correct: "B",
+        explanation: "'Appreciate' takes a gerund ('informing'), formally preceded by a possessive ('your informing')."
+      },
+      {
+        id: "ger-28",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q28",
+        prompt: "We were annoyed by _____ repeatedly during the presentation.",
+        options: {
+          A: "him interrupting",
+          B: "he interrupt",
+          C: "his interrupting",
+          D: "his to interrupt"
+        },
+        correct: "C",
+        explanation: "After the preposition 'by', a possessive + gerund ('his interrupting') is the formal/standard form."
+      },
+      {
+        id: "ger-29",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q29",
+        prompt: "_____ the instructions carefully is essential if you want to avoid unnecessary mistakes.",
+        options: {
+          A: "To read",
+          B: "Reading",
+          C: "Read",
+          D: "Having read"
+        },
+        correct: "B",
+        explanation: "A gerund ('Reading') naturally serves as the subject for a general activity ('is essential')."
+      },
+      {
+        id: "ger-30",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q30",
+        prompt: "The manager admitted _____ the figures before the report was submitted.",
+        options: {
+          A: "to alter",
+          B: "altering",
+          C: "alter",
+          D: "to altering"
+        },
+        correct: "B",
+        explanation: "'Admit' is followed by a gerund ('altering')."
+      },
+      {
+        id: "ger-31",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q31",
+        prompt: "She seems _____ the consequences of her decision.",
+        options: {
+          A: "understanding",
+          B: "understand",
+          C: "to understand",
+          D: "to understanding"
+        },
+        correct: "C",
+        explanation: "'Seem' is followed by 'to + infinitive' ('to understand')."
+      },
+      {
+        id: "ger-32",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q32",
+        prompt: "The applicants were advised _____ original copies of their certificates.",
+        options: {
+          A: "bringing",
+          B: "bring",
+          C: "to bring",
+          D: "to bringing"
+        },
+        correct: "C",
+        explanation: "Passive 'be advised + to-infinitive' ('were advised to bring') is used for advice/instructions."
+      },
+      {
+        id: "ger-33",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q33",
+        prompt: "I would rather _____ the issue now than allow it to become more complicated.",
+        options: {
+          A: "discussing",
+          B: "discuss",
+          C: "to discuss",
+          D: "discussed"
+        },
+        correct: "B",
+        explanation: "'Would rather' is followed by a bare infinitive ('discuss')."
+      },
+      {
+        id: "ger-34",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175744.jpg",
+        number: "Part A - Q34",
+        prompt: "He would prefer _____ at home rather than travel during the storm.",
+        options: {
+          A: "staying",
+          B: "stay",
+          C: "to stay",
+          D: "to staying"
+        },
+        correct: "C",
+        explanation: "'Would prefer + to-infinitive' ('to stay') expresses a specific preference."
+      },
+      {
+        id: "ger-35",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part A - Q35",
+        prompt: "The principal permitted the finalists _____ the hall after the announcement.",
+        options: {
+          A: "leaving",
+          B: "leave",
+          C: "to leave",
+          D: "to leaving"
+        },
+        correct: "C",
+        explanation: "'Permit + object + to-infinitive' ('the finalists to leave') is required."
+      },
+      {
+        id: "ger-36",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part A - Q36",
+        prompt: "The principal does not permit _____ in the examination hall.",
+        options: {
+          A: "to smoke",
+          B: "smoking",
+          C: "smoke",
+          D: "to smoking"
+        },
+        correct: "B",
+        explanation: "When 'permit' has no object immediately after it, it takes a gerund ('smoking')."
+      },
+      {
+        id: "ger-37",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part A - Q37",
+        prompt: "I distinctly remember _____ the same point in last year's debate.",
+        options: {
+          A: "to raise",
+          B: "raising",
+          C: "raise",
+          D: "to raising"
+        },
+        correct: "B",
+        explanation: "'Remember + -ing' ('raising') refers to a past action remembered."
+      },
+      {
+        id: "ger-38",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part A - Q38",
+        prompt: "The athlete regrets _____ the opportunity to compete when he was younger.",
+        options: {
+          A: "to miss",
+          B: "missing",
+          C: "miss",
+          D: "to have miss"
+        },
+        correct: "B",
+        explanation: "'Regret + -ing' ('missing') means feeling sorry about something that happened in the past."
+      },
+      {
+        id: "ger-39",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part A - Q39",
+        prompt: "The report is believed _____ by an independent panel before publication.",
+        options: {
+          A: "reviewing",
+          B: "to review",
+          C: "to have been reviewed",
+          D: "having reviewed"
+        },
+        correct: "C",
+        explanation: "Passive perfect infinitive ('to have been reviewed') expresses a completed passive action prior to the reporting/belief."
+      },
+      {
+        id: "ger-40",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part A - Q40",
+        prompt: "_____ the assignment at the last minute, he submitted a poorly organised piece of work.",
+        options: {
+          A: "Having written",
+          B: "To write",
+          C: "Being written",
+          D: "To have writing"
+        },
+        correct: "A",
+        explanation: "'Having written' (perfect participle) shows an earlier completed action ('he' wrote it) before submitting it."
+      },
+
+      // Gerund & Infinitive Part B: Precision Challenge (Q41-Q45)
+      {
+        id: "ger-41",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part B - Q41",
+        type: "written",
+        prompt: "Correct the error and explain the rule:\n\"We look forward to meet the visiting professor next week.\"",
+        modelAnswer: "We look forward to meeting the visiting professor next week. — In 'look forward to', 'to' is a preposition, so it must be followed by a gerund (-ing), not a bare infinitive.",
+        explanation: "Because 'to' functions as a preposition in 'look forward to', it is followed by the gerund 'meeting'."
+      },
+      {
+        id: "ger-42",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part B - Q42",
+        type: "written",
+        prompt: "Rewrite using a perfect gerund:\n\"He denied that he had copied the answers.\"",
+        modelAnswer: "He denied having copied the answers.",
+        explanation: "A perfect gerund ('having + past participle') emphasizes that the action ('copied') occurred prior to the denial."
+      },
+      {
+        id: "ger-43",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part B - Q43",
+        type: "written",
+        prompt: "Explain the difference in meaning:\n(a) She stopped to answer the phone.\n(b) She stopped answering the phone.",
+        modelAnswer: "(a) 'Stopped to answer' means she paused what she was doing in order to answer the phone (purpose/infinitive). (b) 'Stopped answering' means she ceased/quit answering the phone (ending an action/gerund).",
+        explanation: "'Stop + to-infinitive' indicates purpose for stopping, whereas 'stop + gerund' indicates ending the activity itself."
+      },
+      {
+        id: "ger-44",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part B - Q44",
+        type: "written",
+        prompt: "Rewrite in formal style using a possessive before the gerund:\n\"I was annoyed by him arriving late.\"",
+        modelAnswer: "I was annoyed by his arriving late.",
+        explanation: "Replacing the objective pronoun 'him' with the possessive determiner 'his' before the gerund 'arriving' creates a more formal structure."
+      },
+      {
+        id: "ger-45",
+        section: "Gerund and Infinitive",
+        sourceImage: "IMG_20261208_175749.jpg",
+        number: "Part B - Q45",
+        type: "written",
+        prompt: "Explain why the -ing form is not a gerund in this sentence:\n\"The students are discussing the results.\"",
+        modelAnswer: "In 'are discussing', 'discussing' is a present participle combined with the auxiliary verb 'are' to form the present continuous tense—it acts as part of a verb phrase rather than a noun (gerund).",
+        explanation: "A gerund functions as a noun, whereas here 'discussing' pairs with 'are' to form a progressive/continuous verb."
+      },
+
+      // ==========================================
+      // 3. JUMBLED WORDS AND SENTENCE REARRANGEMENT WORKSHEET
+      // IMG_20261208_175756.jpg (Part A Q1-Q6, Part B Q1) & IMG_20261208_175804.jpg (Part B Q2-Q7)
+      // ==========================================
+      {
+        id: "rearr-a1",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175756.jpg",
+        number: "Part A - Q1",
+        prompt: "rarely / students / such / an opportunity / are / given / to conduct / independent research\nChoose the correctly arranged sentence.",
+        options: {
+          A: "Rarely students are given such an opportunity to conduct independent research.",
+          B: "Students are rarely given such an opportunity to conduct independent research.",
+          C: "Students such an opportunity are rarely given to conduct independent research.",
+          D: "Such an opportunity rarely are students given to conduct independent research."
+        },
+        correct: "B",
+        explanation: "In standard declarative order, 'rarely' follows the auxiliary verb 'are' and precedes 'given'."
+      },
+      {
+        id: "rearr-a2",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175756.jpg",
+        number: "Part A - Q2",
+        prompt: "despite / the heavy rainfall / the rescue team / continued / its search / throughout the night\nChoose the correctly arranged sentence.",
+        options: {
+          A: "Despite the heavy rainfall, the rescue team continued its search throughout the night.",
+          B: "Despite the rescue team continued its search, the heavy rainfall throughout the night.",
+          C: "The rescue team despite continued its search the heavy rainfall throughout the night.",
+          D: "Despite of the heavy rainfall, the rescue team continued its search throughout the night."
+        },
+        correct: "A",
+        explanation: "'Despite' is a preposition (never 'despite of') followed by noun phrase 'the heavy rainfall', followed by main clause 'the rescue team continued its search throughout the night'."
+      },
+      {
+        id: "rearr-a3",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175756.jpg",
+        number: "Part A - Q3",
+        prompt: "not only / the new policy / reduced costs / but it also / improved / service quality\nChoose the correctly arranged sentence.",
+        options: {
+          A: "Not only the new policy reduced costs, but it also improved service quality.",
+          B: "The new policy not only reduced costs, but also it improved service quality.",
+          C: "The new policy not only reduced costs but also improved service quality.",
+          D: "The new policy reduced not only costs but also it improved service quality."
+        },
+        correct: "C",
+        explanation: "For subject 'The new policy', 'not only reduced costs but also improved service quality' maintains parallel verb phrases cleanly."
+      },
+      {
+        id: "rearr-a4",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175756.jpg",
+        number: "Part A - Q4",
+        prompt: "what / the committee / needs / is / a realistic plan / rather than / another promise\nChoose the correctly arranged sentence.",
+        options: {
+          A: "What the committee needs is a realistic plan rather than another promise.",
+          B: "What needs the committee is a realistic plan rather than another promise.",
+          C: "The committee what needs is a realistic plan rather than another promise.",
+          D: "What the committee is needs a realistic plan rather than another promise."
+        },
+        correct: "A",
+        explanation: "The nominal relative clause 'What the committee needs' acts as the subject before linking verb 'is' and complement 'a realistic plan rather than another promise'."
+      },
+      {
+        id: "rearr-a5",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175756.jpg",
+        number: "Part A - Q5",
+        prompt: "had / the researchers / checked the figures / more carefully / they / would have / noticed the error\nChoose the correctly arranged sentence.",
+        options: {
+          A: "Had the researchers checked the figures more carefully, they would have noticed the error.",
+          B: "Had the researchers would have checked the figures more carefully, they noticed the error.",
+          C: "The researchers had checked more carefully the figures, they would have noticed the error.",
+          D: "Had checked the researchers the figures more carefully, they would have noticed the error."
+        },
+        correct: "A",
+        explanation: "Inverted third conditional: 'Had + subject + past participle' ('Had the researchers checked...') + 'would have + past participle'."
+      },
+      {
+        id: "rearr-a6",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175756.jpg",
+        number: "Part A - Q6",
+        prompt: "the more / people rely on / a single source / the less / likely / they are / to identify bias\nChoose the correctly arranged sentence.",
+        options: {
+          A: "The more people rely on a single source, the less likely they are to identify bias.",
+          B: "The more people rely a single source, the less likely are they to identify bias.",
+          C: "The more people rely on a single source, they are the less likely to identify bias.",
+          D: "More people rely on a single source, the less they are likely to identify bias."
+        },
+        correct: "A",
+        explanation: "Correlative comparative ('The more ..., the less ...') keeps normal subject-verb order ('they are') in the second clause."
+      },
+      {
+        id: "rearr-b1",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175756.jpg",
+        number: "Part B - Q1",
+        prompt: "A. In addition, it gives learners access to books and digital resources they may not have at home.\nB. A community library is more than a place where people borrow books.\nC. For these reasons, a well-managed library can become an important centre for lifelong learning.\nD. It can provide a quiet environment in which students concentrate on their studies.\nE. It may also organize reading clubs, public talks, and basic digital-skills training.",
+        options: {
+          A: "B-D-A-E-C",
+          B: "D-B-E-A-C",
+          C: "B-A-C-D-E",
+          D: "A-D-B-E-C"
+        },
+        correct: "A",
+        explanation: "B introduces the library's broader role; D gives a quiet study space; A ('In addition') and E ('also') add further support; C ('For these reasons') concludes."
+      },
+      {
+        id: "rearr-b2",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175804.jpg",
+        number: "Part B - Q2",
+        prompt: "A. After identifying the topics, learners should allocate time according to their difficulty and importance.\nB. Effective examination preparation begins with a realistic assessment of what needs to be studied.\nC. Finally, they should practise answering questions under timed conditions and review their mistakes.\nD. This assessment helps students identify familiar areas and topics needing further attention.\nE. A timetable can then turn these priorities into manageable daily tasks.",
+        options: {
+          A: "B-D-A-E-C",
+          B: "D-B-E-A-C",
+          C: "B-A-D-C-E",
+          D: "B-E-D-A-C"
+        },
+        correct: "A",
+        explanation: "B introduces the assessment; D ('This assessment') follows immediately; A ('After identifying the topics') then E ('A timetable can then...') plan study; C ('Finally') concludes."
+      },
+      {
+        id: "rearr-b3",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175804.jpg",
+        number: "Part B - Q3",
+        prompt: "A. When residents are consulted, projects are more likely to reflect actual needs.\nB. Local development is more sustainable when community members take part in decisions.\nC. Participation can also encourage people to protect facilities that they helped to plan.\nD. Consequently, consultation should be treated as an essential part of development planning.\nE. This involvement gives residents an opportunity to explain their priorities and concerns.",
+        options: {
+          A: "B-E-A-C-D",
+          B: "E-B-C-A-D",
+          C: "B-A-E-D-C",
+          D: "A-E-B-C-D"
+        },
+        correct: "A",
+        explanation: "B states the general thesis on community participation; E ('This involvement') and A explain benefits; C ('also') adds another effect; D ('Consequently') summarizes."
+      },
+      {
+        id: "rearr-b4",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175804.jpg",
+        number: "Part B - Q4",
+        prompt: "A. Repeated exposure can make an inaccurate claim seem familiar and therefore believable.\nB. The speed of online communication allows unverified claims to circulate widely.\nC. Users sometimes share dramatic stories before checking their accuracy.\nD. As a result, checking the original source and comparing reliable reports are essential habits.\nE. This behaviour is especially common when a message produces fear, anger, or excitement.",
+        options: {
+          A: "B-C-E-A-D",
+          B: "C-B-A-E-D",
+          C: "B-E-C-D-A",
+          D: "E-C-B-A-D"
+        },
+        correct: "A",
+        explanation: "B introduces online spread of claims; C describes users sharing unverified stories; E ('This behaviour') elaborates; A explains familiarity/believability; D ('As a result') gives the takeaway."
+      },
+      {
+        id: "rearr-b5",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175804.jpg",
+        number: "Part B - Q5",
+        prompt: "A. In the case of King Merolchazzar's courtship of the Princess of the Outer Isles, there occurs a regrettable hitch.\nB. She acknowledges the gifts, but no word of a meeting date follows.\nC. The monarch, hearing good reports of a neighboring princess, dispatches messengers with gifts to her court, beseeching an interview.\nD. The princess names a date, and a formal meeting takes place; after that everything buzzes along pretty smoothly.\nE. Royal love affairs in olden days were conducted on the correspondence method.",
+        options: {
+          A: "ACBDE",
+          B: "ABCDE",
+          C: "ECDAB",
+          D: "ECBAd".replace("Ad", "AD")
+        },
+        correct: "C",
+        explanation: "E sets the historical correspondence method; C starts the monarch sending gifts/messengers; D follows with the princess naming a date and meeting; A introduces the hitch; B shows her acknowledging gifts with no meeting date."
+      },
+      {
+        id: "rearr-b6",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175804.jpg",
+        number: "Part B - Q6",
+        prompt: "A. Surrendered, or captured, combatants cannot be incarcerated in razor wire cages; this \"war\" has a dubious legality.\nB. How can then one characterize a conflict to be waged against a phenomenon as war?\nC. The phrase \"war against terror\", which has passed into the common lexicon, is a huge misnomer.\nD. Besides, war has a juridical meaning in international law, which has codified the laws of war, imbuing them with a humanitarian content.\nE. Terror is a phenomenon, not an entity—either State or non-State.",
+        options: {
+          A: "ECDBA",
+          B: "BECDA",
+          C: "EBCAD",
+          D: "CEBDA"
+        },
+        correct: "D",
+        explanation: "C introduces 'war against terror' as a misnomer; E explains terror is a phenomenon, not an entity; B asks how a conflict against a phenomenon can be war; D ('Besides') gives the legal definition of war; A concludes on combatants and dubious legality."
+      },
+      {
+        id: "rearr-b7",
+        section: "Sentence Rearrangement",
+        sourceImage: "IMG_20261208_175804.jpg",
+        number: "Part B - Q7",
+        prompt: "A. The likelihood of an accident is determined by how carefully the motorist drives and how carefully the pedestrian crosses the street.\nB. An accident involving a motorist and a pedestrian is such a case.\nC. Each must decide how much care to exercise without knowing how careful the other is.\nD. The simplest strategic problem arises when two individuals interact with each other, and each must decide what to do without knowing what the other is doing.",
+        options: {
+          A: "ABCD",
+          B: "ADCB",
+          C: "DBCA",
+          D: "DBAC"
+        },
+        correct: "C",
+        explanation: "D introduces the strategic problem between two interacting individuals; B ('such a case') connects to a motorist and pedestrian; C ('Each must decide...') details the mutual uncertainty; A states how accident likelihood is determined."
+      },
+
+      // ==========================================
+      // 4. SUBJECT-VERB AGREEMENT MULTIPLE-CHOICE WORKSHEET
+      // IMG_20261208_175813.jpg (Q1-Q21) & IMG_20261208_175818.jpg (Q22-Q50)
+      // ==========================================
+      {
+        id: "sva-1",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q1",
+        prompt: "Each of the candidates _____ expected to present an original research proposal during the interview.",
+        options: { A: "are", B: "were", C: "is", D: "have been" },
+        correct: "C",
+        explanation: "'Each' is singular, so 'Each of the candidates' takes singular 'is'."
+      },
+      {
+        id: "sva-2",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q2",
+        prompt: "Neither of the explanations _____ convincing enough to satisfy the examiners.",
+        options: { A: "are", B: "is", C: "have been", D: "were" },
+        correct: "B",
+        explanation: "In formal/standard agreement here, 'Neither of the explanations' takes singular 'is'."
+      },
+      {
+        id: "sva-3",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q3",
+        prompt: "Every teacher and every student _____ required to attend the opening ceremony.",
+        options: { A: "are", B: "were", C: "have been", D: "is" },
+        correct: "D",
+        explanation: "Subjects preceded by 'Every ... and every ...' take a singular verb ('is')."
+      },
+      {
+        id: "sva-4",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q4",
+        prompt: "Someone in the laboratories _____ responsible for switching off the equipment after use.",
+        options: { A: "are", B: "is", C: "have been", D: "were" },
+        correct: "B",
+        explanation: "Indefinite pronoun 'Someone' is singular and takes 'is'."
+      },
+      {
+        id: "sva-5",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q5",
+        prompt: "Either the principal or the deputy teachers _____ attending the regional meeting.",
+        options: { A: "is", B: "was", C: "are", D: "has been" },
+        correct: "C",
+        explanation: "With 'either ... or', the verb agrees with the nearer subject ('the deputy teachers' -> plural 'are')."
+      },
+      {
+        id: "sva-6",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q6",
+        prompt: "Neither the laboratory assistants nor the head teacher _____ willing to change the schedule.",
+        options: { A: "are", B: "were", C: "have been", D: "is" },
+        correct: "D",
+        explanation: "With 'neither ... nor', the verb agrees with the nearer subject ('the head teacher' -> singular 'is')."
+      },
+      {
+        id: "sva-7",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q7",
+        prompt: "Either the head teacher or the senior teachers _____ going to address the students.",
+        options: { A: "is", B: "are", C: "has been", D: "was" },
+        correct: "B",
+        explanation: "Nearer subject 'the senior teachers' is plural, so 'are' is used."
+      },
+      {
+        id: "sva-8",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q8",
+        prompt: "Neither the students nor their class representative _____ aware of the sudden change.",
+        options: { A: "were", B: "are", C: "was", D: "have been" },
+        correct: "C",
+        explanation: "Nearer subject 'their class representative' is singular, requiring 'was'."
+      },
+      {
+        id: "sva-9",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q9",
+        prompt: "The number of applicants for the scholarship _____ increased considerably this year.",
+        options: { A: "have", B: "are", C: "has", D: "were" },
+        correct: "C",
+        explanation: "'The number of + plural noun' is singular and takes 'has'."
+      },
+      {
+        id: "sva-10",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q10",
+        prompt: "A number of applicants _____ already submitted their supporting documents.",
+        options: { A: "has", B: "have", C: "is", D: "was" },
+        correct: "B",
+        explanation: "'A number of + plural noun' means several/many and takes plural 'have'."
+      },
+      {
+        id: "sva-11",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q11",
+        prompt: "The quality of the research papers, not their quantity, _____ the selection committee.",
+        options: { A: "impress", B: "impresses", C: "have impressed", D: "are impressing" },
+        correct: "B",
+        explanation: "The subject is singular 'The quality', so the verb is singular 'impresses'."
+      },
+      {
+        id: "sva-12",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q12",
+        prompt: "The quality of the books in the school library _____ improved significantly since last year.",
+        options: { A: "have", B: "are", C: "has", D: "were" },
+        correct: "C",
+        explanation: "Head noun 'The quality' is singular, taking 'has'."
+      },
+      {
+        id: "sva-13",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q13",
+        prompt: "The principal, as well as the department heads, _____ responsible for implementing the new policy.",
+        options: { A: "are", B: "were", C: "is", D: "have been" },
+        correct: "C",
+        explanation: "Parenthetical 'as well as...' does not make singular 'The principal' plural; use 'is'."
+      },
+      {
+        id: "sva-14",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q14",
+        prompt: "The department heads, together with the principal, _____ attending the workshop tomorrow.",
+        options: { A: "is", B: "are", C: "has been", D: "was" },
+        correct: "B",
+        explanation: "Main subject 'The department heads' is plural, so 'are' agrees with it despite 'together with the principal'."
+      },
+      {
+        id: "sva-15",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q15",
+        prompt: "The athlete, accompanied by two coaches, _____ entering the stadium now.",
+        options: { A: "are", B: "were", C: "is", D: "have been" },
+        correct: "C",
+        explanation: "Main subject 'The athlete' is singular, taking 'is'."
+      },
+      {
+        id: "sva-16",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q16",
+        prompt: "The students, accompanied by their class teacher, _____ arrived at the examination centre.",
+        options: { A: "has", B: "is", C: "have", D: "was" },
+        correct: "C",
+        explanation: "Main subject 'The students' is plural, requiring 'have'."
+      },
+      {
+        id: "sva-17",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q17",
+        prompt: "Each of the machines in the factory _____ inspected before it is operated.",
+        options: { A: "are", B: "is", C: "have", D: "were" },
+        correct: "B",
+        explanation: "'Each of the machines' is singular, taking 'is'."
+      },
+      {
+        id: "sva-18",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q18",
+        prompt: "Every one of the essays _____ carefully assessed by the external examiner.",
+        options: { A: "were", B: "have been", C: "are", D: "was" },
+        correct: "D",
+        explanation: "'Every one of the essays' is singular, taking 'was'."
+      },
+      {
+        id: "sva-19",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q19",
+        prompt: "Neither answer _____ acceptable, although both appear reasonable at first glance.",
+        options: { A: "are", B: "were", C: "is", D: "have been" },
+        correct: "C",
+        explanation: "'Neither answer' is singular, taking 'is'."
+      },
+      {
+        id: "sva-20",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q20",
+        prompt: "Either of these two routes _____ likely to take us to the examination centre on time.",
+        options: { A: "are", B: "is", C: "have", D: "were" },
+        correct: "B",
+        explanation: "'Either of these two routes' is singular, taking 'is'."
+      },
+      {
+        id: "sva-21",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175813.jpg",
+        number: "Q21",
+        prompt: "Neither the principal nor the students _____ satisfied with the proposed timetable.",
+        options: { A: "is", B: "was", C: "are", D: "has been" },
+        correct: "C",
+        explanation: "Nearer subject 'the students' is plural, requiring 'are'."
+      },
+      {
+        id: "sva-22",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q22",
+        prompt: "Either the students or the principal _____ responsible for collecting the examination papers.",
+        options: { A: "are", B: "is", C: "have been", D: "were" },
+        correct: "B",
+        explanation: "Nearer subject 'the principal' is singular, requiring 'is'."
+      },
+      {
+        id: "sva-23",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q23",
+        prompt: "The number of students who qualify for the final stage _____ surprisingly small.",
+        options: { A: "are", B: "have been", C: "is", D: "were" },
+        correct: "C",
+        explanation: "'The number of students...' is singular, taking 'is'."
+      },
+      {
+        id: "sva-24",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q24",
+        prompt: "A number of reasons _____ been put forward to explain the unexpected result.",
+        options: { A: "has", B: "is", C: "have", D: "was" },
+        correct: "C",
+        explanation: "'A number of reasons' is plural, taking 'have'."
+      },
+      {
+        id: "sva-25",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q25",
+        prompt: "The headmaster, together with the members of the board, _____ the final decision.",
+        options: { A: "make", B: "makes", C: "have made", D: "are making" },
+        correct: "B",
+        explanation: "Singular subject 'The headmaster' takes 'makes'."
+      },
+      {
+        id: "sva-26",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q26",
+        prompt: "The visiting professor, accompanied by several researchers, _____ delivered a public lecture.",
+        options: { A: "have", B: "are", C: "has", D: "were" },
+        correct: "C",
+        explanation: "Singular subject 'The visiting professor' takes 'has'."
+      },
+      {
+        id: "sva-27",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q27",
+        prompt: "Each student and each teacher _____ a copy of the revised school regulations.",
+        options: { A: "receive", B: "receives", C: "have received", D: "are receiving" },
+        correct: "B",
+        explanation: "'Each ... and each ...' takes a singular verb ('receives')."
+      },
+      {
+        id: "sva-28",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q28",
+        prompt: "Neither of the two proposals _____ sufficient evidence to support its claims.",
+        options: { A: "provide", B: "are providing", C: "provides", D: "have provided" },
+        correct: "C",
+        explanation: "Singular 'Neither of the two proposals' takes 'provides'."
+      },
+      {
+        id: "sva-29",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q29",
+        prompt: "The success of the programme, as well as the commitment of the staff, _____ on careful planning.",
+        options: { A: "depend", B: "depends", C: "have depended", D: "are depending" },
+        correct: "B",
+        explanation: "Singular subject 'The success of the programme' takes 'depends'."
+      },
+      {
+        id: "sva-30",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q30",
+        prompt: "Either the examination coordinator or the invigilators _____ to report the missing answer sheets immediately.",
+        options: { A: "has", B: "is", C: "have", D: "was" },
+        correct: "C",
+        explanation: "Nearer subject 'the invigilators' is plural, requiring 'have'."
+      },
+      {
+        id: "sva-31",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q31",
+        prompt: "Not only the students but also the instructor _____ responsible for the missing equipment.",
+        options: { A: "are", B: "have", C: "is", D: "were" },
+        correct: "C",
+        explanation: "With 'not only ... but also', the verb agrees with the closer subject ('the instructor' -> 'is')."
+      },
+      {
+        id: "sva-32",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q32",
+        prompt: "A pair of shoes _____ missing from the changing room.",
+        options: { A: "are", B: "have been", C: "were", D: "is" },
+        correct: "D",
+        explanation: "'A pair of shoes' refers to one set/pair, taking singular 'is'."
+      },
+      {
+        id: "sva-33",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q33",
+        prompt: "The news about the regional examinations _____ surprising to the parents.",
+        options: { A: "were", B: "are", C: "was", D: "have been" },
+        correct: "C",
+        explanation: "'News' is uncountable/singular and takes 'was'."
+      },
+      {
+        id: "sva-34",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q34",
+        prompt: "Every boy and every girl _____ expected to take part in the debate.",
+        options: { A: "are", B: "is", C: "have", D: "were" },
+        correct: "B",
+        explanation: "'Every boy and every girl' takes singular 'is'."
+      },
+      {
+        id: "sva-35",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q35",
+        prompt: "The effects of prolonged drought on rural communities _____ increasingly severe.",
+        options: { A: "is", B: "has become", C: "was", D: "have become" },
+        correct: "D",
+        explanation: "Plural head noun 'The effects' requires plural 'have become'."
+      },
+      {
+        id: "sva-36",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q36",
+        prompt: "Not until the final chapter _____ the reader understand the narrator's real intention.",
+        options: { A: "do", B: "does", C: "did", D: "has" },
+        correct: "B",
+        explanation: "Inverted auxiliary for singular subject 'the reader' in present tense is 'does'."
+      },
+      {
+        id: "sva-37",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q37",
+        prompt: "Under no circumstances _____ the laboratory doors be left unlocked.",
+        options: { A: "should", B: "does", C: "has", D: "is" },
+        correct: "A",
+        explanation: "Modal 'should' fits 'be left unlocked' after negative inversion 'Under no circumstances'."
+      },
+      {
+        id: "sva-38",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q38",
+        prompt: "The only thing that matters _____ whether the evidence supports the claim.",
+        options: { A: "are", B: "have been", C: "is", D: "were" },
+        correct: "C",
+        explanation: "Singular subject 'The only thing that matters' takes 'is'."
+      },
+      {
+        id: "sva-39",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q39",
+        prompt: "Fifty percent of the land _____ suitable for cultivation, but fifty percent of the farmers _____ without adequate equipment.",
+        options: { A: "are / is", B: "is / are", C: "have / has", D: "were / was" },
+        correct: "B",
+        explanation: "Uncountable 'the land' takes singular 'is', while plural 'the farmers' takes plural 'are'."
+      },
+      {
+        id: "sva-40",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q40",
+        prompt: "More than one applicant _____ failed to complete the form correctly.",
+        options: { A: "have", B: "has", C: "are", D: "were" },
+        correct: "B",
+        explanation: "'More than one + singular noun' takes a singular verb ('has')."
+      },
+      {
+        id: "sva-41",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q41",
+        prompt: "Many a student _____ the importance of checking answers before submitting an examination paper.",
+        options: { A: "underestimate", B: "have underestimated", C: "underestimates", D: "are underestimating" },
+        correct: "C",
+        explanation: "'Many a + singular noun' ('Many a student') takes a singular verb ('underestimates')."
+      },
+      {
+        id: "sva-42",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q42",
+        prompt: "What the students need most _____ consistent practice and useful feedback.",
+        options: { A: "are", B: "have been", C: "is", D: "were" },
+        correct: "C",
+        explanation: "The wh-clause subject 'What the students need most' is treated as singular here ('is')."
+      },
+      {
+        id: "sva-43",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q43",
+        prompt: "That the roads were damaged during the rainy season _____ obvious to everyone.",
+        options: { A: "were", B: "are", C: "have been", D: "was" },
+        correct: "D",
+        explanation: "A noun clause subject ('That the roads were damaged...') takes a singular verb ('was')."
+      },
+      {
+        id: "sva-44",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q44",
+        prompt: "She is the only one of the players who _____ received a national award.",
+        options: { A: "have", B: "are", C: "has", D: "were" },
+        correct: "C",
+        explanation: "With 'the only one of...', the relative clause refers to 'one' (singular), so use 'has'."
+      },
+      {
+        id: "sva-45",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q45",
+        prompt: "There _____ several reasons why the proposal should be reconsidered.",
+        options: { A: "is", B: "has", C: "was", D: "are" },
+        correct: "D",
+        explanation: "Expletive 'There' agrees with plural real subject 'several reasons' -> 'are'."
+      },
+      {
+        id: "sva-46",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q46",
+        prompt: "There _____ a pen, two notebooks, and a dictionary on the desk.",
+        options: { A: "are", B: "have", C: "is", D: "were" },
+        correct: "C",
+        explanation: "With existential 'There', the verb agrees with the first item in the list ('a pen' -> singular 'is')."
+      },
+      {
+        id: "sva-47",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q47",
+        prompt: "Ten kilometres _____ a long distance to walk in this heat.",
+        options: { A: "are", B: "is", C: "have been", D: "were" },
+        correct: "B",
+        explanation: "A distance/measurement viewed as a single unit ('Ten kilometres') takes singular 'is'."
+      },
+      {
+        id: "sva-48",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q48",
+        prompt: "The scissors _____ on the table belong to the art teacher.",
+        options: { A: "is", B: "has been", C: "was", D: "are" },
+        correct: "D",
+        explanation: "'Scissors' is a plural-form instrument noun and takes plural 'are'."
+      },
+      {
+        id: "sva-49",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q49",
+        prompt: "Mathematics _____ difficult for some learners, but it _____ essential for engineering.",
+        options: { A: "are / remain", B: "is / remains", C: "have been / remain", D: "were / remains" },
+        correct: "B",
+        explanation: "'Mathematics' as an academic subject is singular ('is'), and 'it' takes singular 'remains'."
+      },
+      {
+        id: "sva-50",
+        section: "Subject-Verb Agreement",
+        sourceImage: "IMG_20261208_175818.jpg",
+        number: "Q50",
+        prompt: "A number of students _____ complained about the sudden change in the timetable.",
+        options: { A: "has", B: "have", C: "is", D: "was" },
+        correct: "B",
+        explanation: "'A number of students' is plural, requiring 'have'."
+      },
+
+      // ==========================================
+      // 5. ANALOGY QUESTIONS (IMG_20261208_175831.jpg)
+      // Q1-Q27
+      // ==========================================
+      {
+        id: "ana-1",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q1",
+        prompt: "Tiger : ferocious :: dove : _____",
+        options: { A: "migratory", B: "peaceful", C: "large", D: "carnivorous" },
+        correct: "B",
+        explanation: "Characteristic: a tiger is characteristically ferocious; a dove is characteristically peaceful."
+      },
+      {
+        id: "ana-2",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q2",
+        prompt: "Oven : hot :: glacier : _____",
+        options: { A: "frozen", B: "speedy", C: "bright", D: "humid" },
+        correct: "A",
+        explanation: "Characteristic: an oven is hot; a glacier is characteristically frozen."
+      },
+      {
+        id: "ana-3",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q3",
+        prompt: "Ancient : modern :: absent : _____",
+        options: { A: "invisible", B: "present", C: "remote", D: "frequent" },
+        correct: "B",
+        explanation: "Antonyms: 'ancient' is opposite to 'modern', just as 'absent' is opposite to 'present'."
+      },
+      {
+        id: "ana-4",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q4",
+        prompt: "Fragile : sturdy :: timid : _____",
+        options: { A: "shy", B: "loud", C: "bold", D: "delicate" },
+        correct: "C",
+        explanation: "Antonyms: 'fragile' is opposite to 'sturdy', just as 'timid' is opposite to 'bold'."
+      },
+      {
+        id: "ana-5",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q5",
+        prompt: "Thirst : water :: hunger : _____",
+        options: { A: "silence", B: "food", C: "shelter", D: "clothing" },
+        correct: "B",
+        explanation: "Lack / remedy: thirst is relieved by water, just as hunger is relieved by food."
+      },
+      {
+        id: "ana-6",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q6",
+        prompt: "Scarcity : plenty :: shortage : _____",
+        options: { A: "surplus", B: "drought", C: "rarity", D: "crisis" },
+        correct: "A",
+        explanation: "Antonyms: 'scarcity' is opposite to 'plenty', just as 'shortage' is opposite to 'surplus'."
+      },
+      {
+        id: "ana-7",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q7",
+        prompt: "Whisper : shout :: drizzle : _____",
+        options: { A: "mist", B: "downpour", C: "sleet", D: "dew" },
+        correct: "B",
+        explanation: "Degree: a whisper is a soft/low version of a shout; a drizzle is a light version of a downpour."
+      },
+      {
+        id: "ana-8",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q8",
+        prompt: "Tiptoe : sprint :: sip : _____",
+        options: { A: "gulp", B: "taste", C: "swallow", D: "pour" },
+        correct: "A",
+        explanation: "Degree: tiptoeing is a small/quiet movement compared to sprinting; a sip is a small drink compared to a gulp."
+      },
+      {
+        id: "ana-9",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q9",
+        prompt: "Rain : flood :: drought : _____",
+        options: { A: "famine", B: "river", C: "umbrella", D: "harvest" },
+        correct: "A",
+        explanation: "Cause and effect: excessive rain can cause a flood; a prolonged drought can cause famine."
+      },
+      {
+        id: "ana-10",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q10",
+        prompt: "Studied : passed :: neglected : _____",
+        options: { A: "improved", B: "failed", C: "rewarded", D: "reviewed" },
+        correct: "B",
+        explanation: "Cause and effect / outcome: studying often leads to passing; neglecting studies often leads to failing."
+      },
+      {
+        id: "ana-11",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q11",
+        prompt: "Room : house :: cell : _____",
+        options: { A: "organism", B: "nucleus", C: "tissue", D: "wall" },
+        correct: "A",
+        explanation: "Part and whole: a room is part of a house; a cell is a basic part of an organism."
+      },
+      {
+        id: "ana-12",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q12",
+        prompt: "Brick : wall :: note : _____",
+        options: { A: "silence", B: "melody", C: "song", D: "voice" },
+        correct: "B",
+        explanation: "Part and whole: bricks make up a wall; musical notes make up a melody."
+      },
+      {
+        id: "ana-13",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q13",
+        prompt: "Leaf : branch :: toe : _____",
+        options: { A: "shoe", B: "foot", C: "walk", D: "nail" },
+        correct: "B",
+        explanation: "Part and whole: a leaf is attached to/part of a branch; a toe is part of a foot."
+      },
+      {
+        id: "ana-14",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q14",
+        prompt: "Salmon : fish :: oak : _____",
+        options: { A: "animal", B: "tree", C: "mineral", D: "shrub" },
+        correct: "B",
+        explanation: "Item and category: a salmon is a type of fish; an oak is a type of tree."
+      },
+      {
+        id: "ana-15",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q15",
+        prompt: "Sapphire : gemstone :: denim : _____",
+        options: { A: "fabric", B: "metal", C: "accessory", D: "dye" },
+        correct: "A",
+        explanation: "Item and category: a sapphire is a gemstone; denim is a fabric."
+      },
+      {
+        id: "ana-16",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q16",
+        prompt: "He whispered : quietly :: she marched : _____",
+        options: { A: "slowly", B: "proudly", C: "angrily", D: "carefully" },
+        correct: "B",
+        explanation: "Manner: whispering is done quietly; marching is characteristically done proudly/stiffly."
+      },
+      {
+        id: "ana-17",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q17",
+        prompt: "The artist painted : skillfully :: the runner sprinted : _____",
+        options: { A: "loudly", B: "clumsily", C: "rapidly", D: "politely" },
+        correct: "C",
+        explanation: "Manner: an artist paints skillfully; a runner sprints rapidly."
+      },
+      {
+        id: "ana-18",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q18",
+        prompt: "Knife : cut :: broom : _____",
+        options: { A: "sit", B: "sweep", C: "sleep", D: "cook" },
+        correct: "B",
+        explanation: "Item and purpose: a knife is used to cut; a broom is used to sweep."
+      },
+      {
+        id: "ana-19",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q19",
+        prompt: "Umbrella : shelter :: stove : _____",
+        options: { A: "cool", B: "heat", C: "float", D: "sharpen" },
+        correct: "B",
+        explanation: "Item and purpose: an umbrella provides shelter; a stove provides heat."
+      },
+      {
+        id: "ana-20",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q20",
+        prompt: "Happy : joyful :: sad : _____",
+        options: { A: "delighted", B: "melancholy", C: "lively", D: "calm" },
+        correct: "B",
+        explanation: "Synonyms / related mood: 'joyful' is closely related to 'happy', just as 'melancholy' is related to 'sad'."
+      },
+      {
+        id: "ana-21",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q21",
+        prompt: "Begin : commence :: end : _____",
+        options: { A: "start", B: "finish", C: "pause", D: "repeat" },
+        correct: "B",
+        explanation: "Synonyms: 'commence' means begin; 'finish' means end."
+      },
+      {
+        id: "ana-22",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q22",
+        prompt: "Carpenter : saw :: painter : _____",
+        options: { A: "hammer", B: "brush", C: "pliers", D: "wrench" },
+        correct: "B",
+        explanation: "Worker and tool: a carpenter uses a saw; a painter uses a brush."
+      },
+      {
+        id: "ana-23",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q23",
+        prompt: "Barber : scissors :: dentist : _____",
+        options: { A: "stethoscope", B: "drill", C: "paintbrush", D: "pen" },
+        correct: "B",
+        explanation: "Worker and tool: a barber uses scissors; a dentist uses a drill."
+      },
+      {
+        id: "ana-24",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q24",
+        prompt: "Baker : bread :: tailor : _____",
+        options: { A: "table", B: "suit", C: "sculpture", D: "painting" },
+        correct: "B",
+        explanation: "Work and product: a baker makes bread; a tailor makes a suit."
+      },
+      {
+        id: "ana-25",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q25",
+        prompt: "Author : novel :: composer : _____",
+        options: { A: "building", B: "symphony", C: "recipe", D: "garment" },
+        correct: "B",
+        explanation: "Work and product: an author writes a novel; a composer writes a symphony."
+      },
+      {
+        id: "ana-26",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q26",
+        prompt: "Farmer : crops :: jeweler : _____",
+        options: { A: "seeds", B: "gemstones", C: "pastries", D: "timber" },
+        correct: "B",
+        explanation: "Worker and material/product: a farmer works with crops; a jeweler works with gemstones."
+      },
+      {
+        id: "ana-27",
+        section: "Analogies",
+        sourceImage: "IMG_20261208_175831.jpg",
+        number: "Q27",
+        prompt: "Fisherman : fish :: miner : _____",
+        options: { A: "vegetables", B: "coal", C: "fabric", D: "furniture" },
+        correct: "B",
+        explanation: "Worker and harvested/extracted material: a fisherman catches fish; a miner extracts coal."
+      }
+    ];
+
+    const state = {
+      screen: "setup", // "setup" | "exam" | "results"
+      selectedSection: "All Questions",
+      startIndex: 0,
+      shuffleOrder: false,
+      questions: [],
+      currentIndex: 0,
+      answers: {}, // questionId -> chosenLetter or { text, selfCheck }
+      showExplanation: false,
+      streak: 0,
+      bestStreak: 0
+    };
+
+    function getSections() {
+      const unique = Array.from(new Set(QUESTION_BANK.map(q => q.section)));
+      return ["All Questions", ...unique];
+    }
+
+    function getFilteredPool() {
+      return state.selectedSection === "All Questions"
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.section === state.selectedSection);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startExam() {
+      const pool = getFilteredPool();
+      const safeStart = Math.min(Math.max(0, state.startIndex), Math.max(0, pool.length - 1));
+      const sliced = pool.slice(safeStart);
+
+      state.questions = state.shuffleOrder ? shuffleArray(sliced) : sliced;
+      state.currentIndex = 0;
+      state.answers = {};
+      state.showExplanation = false;
+      state.streak = 0;
+      state.bestStreak = 0;
+      state.screen = "exam";
+      render();
+    }
+
+    function isQuestionCorrect(q) {
+      const ans = state.answers[q.id];
+      if (!ans) return false;
+      if (q.type === "written") {
+        return typeof ans === "object" && ans.selfCheck === "right";
+      }
+      return ans === q.correct;
+    }
+
+    function isQuestionAnswered(q) {
+      const ans = state.answers[q.id];
+      if (!ans) return false;
+      if (q.type === "written") {
+        return typeof ans === "object" && Boolean(ans.selfCheck);
+      }
+      return true;
+    }
+
+    function selectAnswer(letter) {
+      const currentQ = state.questions[state.currentIndex];
+      if (isQuestionAnswered(currentQ)) return;
+
+      state.answers[currentQ.id] = letter;
+      state.showExplanation = true;
+
+      if (letter === currentQ.correct) {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) {
+          state.bestStreak = state.streak;
+        }
+      } else {
+        state.streak = 0;
+      }
+      render();
+    }
+
+    function saveWrittenDraft(text) {
+      const currentQ = state.questions[state.currentIndex];
+      const prev = typeof state.answers[currentQ.id] === "object" ? state.answers[currentQ.id] : {};
+      state.answers[currentQ.id] = { ...prev, text };
+    }
+
+    function revealWrittenModel() {
+      const currentQ = state.questions[state.currentIndex];
+      const inputEl = document.getElementById("written-answer-input");
+      const text = inputEl ? inputEl.value : (state.answers[currentQ.id]?.text || "");
+      const prev = typeof state.answers[currentQ.id] === "object" ? state.answers[currentQ.id] : {};
+      state.answers[currentQ.id] = { ...prev, text, revealed: true };
+      state.showExplanation = true;
+      render();
+    }
+
+    function gradeWrittenSelfCheck(verdict) {
+      const currentQ = state.questions[state.currentIndex];
+      const prev = typeof state.answers[currentQ.id] === "object" ? state.answers[currentQ.id] : {};
+      state.answers[currentQ.id] = { ...prev, selfCheck: verdict, revealed: true };
+      state.showExplanation = true;
+
+      if (verdict === "right") {
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else {
+        state.streak = 0;
+      }
+      render();
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.questions.length - 1) {
+        state.currentIndex += 1;
+        state.showExplanation = isQuestionAnswered(state.questions[state.currentIndex]);
+      } else {
+        state.screen = "results";
+      }
+      render();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex -= 1;
+        state.showExplanation = isQuestionAnswered(state.questions[state.currentIndex]);
+        render();
+      }
+    }
+
+    function getScoreSummary() {
+      let correctCount = 0;
+      const bySection = {};
+
+      for (const q of state.questions) {
+        if (!bySection[q.section]) {
+          bySection[q.section] = { correct: 0, total: 0 };
+        }
+        bySection[q.section].total += 1;
+        if (isQuestionCorrect(q)) {
+          correctCount += 1;
+          bySection[q.section].correct += 1;
+        }
+      }
+
+      const total = state.questions.length;
+      const pct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+      return { correctCount, total, pct, bySection };
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/\n/g, "<br/>");
+    }
+
+    function renderSetup() {
+      const sections = getSections();
+      const pool = getFilteredPool();
+      const maxStart = Math.max(0, pool.length - 1);
+      if (state.startIndex > maxStart) state.startIndex = 0;
+
+      return `
+        <div class="my-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+              Complete Exam Mode • All 8 Worksheets
+            </span>
+            <span class="text-xs text-slate-400">${QUESTION_BANK.length} total questions included</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-bold text-white mb-2">Interactive English Worksheet Quiz</h1>
+          <p class="text-slate-400 text-sm sm:text-base mb-8">
+            Defaults to all ${QUESTION_BANK.length} questions from your uploaded worksheets, or filter by topic, choose a starting question, and toggle shuffle.
+          </p>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-medium text-slate-300 mb-3">1. Choose Worksheet / Topic</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${sections.map(sec => {
+                  const active = state.selectedSection === sec;
+                  const count = sec === "All Questions"
+                    ? QUESTION_BANK.length
+                    : QUESTION_BANK.filter(q => q.section === sec).length;
+                  return `
+                    <button
+                      type="button"
+                      data-section="${escapeHtml(sec)}"
+                      class="section-btn text-left px-4 py-3 rounded-xl border transition flex items-center justify-between ${
+                        active
+                          ? "bg-indigo-600/20 border-indigo-500 text-white shadow-sm"
+                          : "bg-slate-800/60 border-slate-700/80 text-slate-300 hover:bg-slate-800 hover:border-slate-600"
+                      }"
+                    >
+                      <span class="font-medium text-sm">${escapeHtml(sec)}</span>
+                      <span class="text-xs px-2 py-0.5 rounded-md ${active ? "bg-indigo-500/30 text-indigo-200" : "bg-slate-900 text-slate-400"}">${count} Qs</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="start-q-select" class="block text-sm font-medium text-slate-300 mb-2">2. Start From Question</label>
+                <select
+                  id="start-q-select"
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
+                >
+                  ${pool.map((q, idx) => `
+                    <option value="${idx}" ${state.startIndex === idx ? "selected" : ""}>
+                      #${idx + 1}: ${escapeHtml(q.number)} (${escapeHtml(q.section)})
+                    </option>
+                  `).join("")}
+                </select>
+              </div>
+
+              <div>
+                <span class="block text-sm font-medium text-slate-300 mb-2">3. Question Order</span>
+                <button
+                  id="toggle-shuffle-btn"
+                  type="button"
+                  class="w-full px-4 py-2.5 rounded-xl text-sm font-medium border transition flex items-center justify-between ${
+                    state.shuffleOrder
+                      ? "bg-amber-500/15 border-amber-500/50 text-amber-200"
+                      : "bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-800/80"
+                  }"
+                >
+                  <span>${state.shuffleOrder ? "Shuffled Order" : "Original Worksheet Order"}</span>
+                  <span class="text-xs px-2 py-0.5 rounded bg-slate-900/80">${state.shuffleOrder ? "ON" : "OFF"}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-8 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            <p class="text-xs text-slate-400">
+              Session length: <span class="text-slate-200 font-semibold">${Math.max(1, pool.length - state.startIndex)}</span> questions
+            </p>
+            <button
+              id="start-exam-btn"
+              type="button"
+              class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+            >
+              Start Exam →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExam() {
+      const q = state.questions[state.currentIndex];
+      const ans = state.answers[q.id];
+      const isAnswered = isQuestionAnswered(q);
+      const isCorrect = isQuestionCorrect(q);
+      const progressPct = Math.round(((state.currentIndex + (isAnswered ? 1 : 0)) / state.questions.length) * 100);
+
+      return `
+        <div class="flex-1 flex flex-col justify-between gap-5 animate-fade-in">
+          <!-- Top Bar -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="back-setup-btn"
+                  type="button"
+                  class="text-xs px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                >
+                  ← Topics
+                </button>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                  ${escapeHtml(q.section)}
+                </span>
+                <span class="text-xs text-slate-300 font-medium">${escapeHtml(q.number)}</span>
+              </div>
+
+              <div class="flex items-center gap-4 text-xs sm:text-sm">
+                <span class="text-amber-300 font-medium">🔥 Streak: ${state.streak}</span>
+                <span class="text-slate-300 font-semibold">
+                  Question ${state.currentIndex + 1} / ${state.questions.length}
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+              <div class="h-full bg-indigo-500 transition-all duration-300" style="width: ${progressPct}%"></div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-7 shadow-xl">
+            <div class="text-xs uppercase tracking-wider text-slate-400 mb-2">
+              Source: ${escapeHtml(q.sourceImage)}
+            </div>
+            <h2 class="text-lg sm:text-xl font-semibold text-white leading-relaxed mb-6">
+              ${escapeHtml(q.prompt)}
+            </h2>
+
+            ${q.type === "written" ? renderWrittenBlock(q, ans, isAnswered) : renderMcqBlock(q, ans, isAnswered)}
+
+            <!-- Instant Feedback Banner -->
+            ${isAnswered ? `
+              <div class="mt-6 p-4 rounded-xl border animate-fade-in ${
+                isCorrect
+                  ? "bg-emerald-950/50 border-emerald-500/40 text-emerald-100"
+                  : "bg-rose-950/50 border-rose-500/40 text-rose-100"
+              }">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="font-bold text-sm sm:text-base">
+                    ${isCorrect ? "🎉 Right! Great job." : q.type === "written" ? "📝 Marked for Review — Check Model Answer" : `❌ Not quite — Correct answer is ${q.correct}.`}
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-200/90 leading-relaxed">
+                  ${escapeHtml(q.explanation)}
+                </p>
+              </div>
+            ` : ""}
+          </div>
+
+          <!-- Bottom Navigation -->
+          <div class="flex items-center justify-between gap-3">
+            <button
+              id="prev-q-btn"
+              type="button"
+              ${state.currentIndex === 0 ? "disabled" : ""}
+              class="px-4 py-2.5 rounded-xl text-sm font-medium border border-slate-700 bg-slate-900 text-slate-300 hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition"
+            >
+              ← Previous
+            </button>
+
+            <button
+              id="next-q-btn"
+              type="button"
+              ${!isAnswered ? "disabled" : ""}
+              class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 text-white transition cursor-pointer disabled:cursor-not-allowed"
+            >
+              ${state.currentIndex === state.questions.length - 1 ? "See Final Score →" : "Next Question →"}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMcqBlock(q, userChoice, isAnswered) {
+      const letters = ["A", "B", "C", "D"];
+      return `
+        <div class="space-y-3">
+          ${letters.map(letter => {
+            const optionText = q.options[letter];
+            let btnStyle = "bg-slate-800/70 border-slate-700/80 text-slate-200 hover:bg-slate-800 hover:border-slate-500";
+            let badgeStyle = "bg-slate-900 text-slate-300 border-slate-700";
+            let statusIcon = "";
+
+            if (isAnswered) {
+              if (letter === q.correct) {
+                btnStyle = "bg-emerald-500/15 border-emerald-500 text-emerald-100";
+                badgeStyle = "bg-emerald-500 text-slate-950 border-emerald-400 font-bold";
+                statusIcon = `<span class="text-xs font-bold text-emerald-300 ml-auto">✓ Correct</span>`;
+              } else if (letter === userChoice) {
+                btnStyle = "bg-rose-500/15 border-rose-500 text-rose-100";
+                badgeStyle = "bg-rose-500 text-white border-rose-400 font-bold";
+                statusIcon = `<span class="text-xs font-bold text-rose-300 ml-auto">✕ Your Choice</span>`;
+              } else {
+                btnStyle = "bg-slate-900/50 border-slate-800 text-slate-500 opacity-75";
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                data-choice="${letter}"
+                ${isAnswered ? "disabled" : ""}
+                class="choice-btn w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-start sm:items-center gap-3.5 ${btnStyle} ${isAnswered ? "cursor-default" : "cursor-pointer"}"
+              >
+                <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-semibold shrink-0 ${badgeStyle}">
+                  ${letter}
+                </span>
+                <span class="text-sm sm:text-base leading-snug">${escapeHtml(optionText)}</span>
+                ${statusIcon}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderWrittenBlock(q, ans, isAnswered) {
+      const draftText = typeof ans === "object" && ans.text ? ans.text : "";
+      const revealed = typeof ans === "object" && ans.revealed;
+
+      return `
+        <div class="space-y-4">
+          <textarea
+            id="written-answer-input"
+            rows="3"
+            placeholder="Write your answer or explanation here..."
+            class="w-full p-3.5 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
+          >${escapeHtml(draftText).replace(/<br\/>/g, "\n")}</textarea>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="reveal-model-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-slate-600 transition cursor-pointer"
+            >
+              ${revealed ? "Model Answer Shown" : "Show Model Answer"}
+            </button>
+
+            <button
+              id="self-right-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-200 border border-emerald-500/50 transition cursor-pointer"
+            >
+              ✓ I Got It Right
+            </button>
+
+            <button
+              id="self-wrong-btn"
+              type="button"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600/20 hover:bg-rose-600/30 text-rose-200 border border-rose-500/50 transition cursor-pointer"
+            >
+              ✕ Needs Practice
+            </button>
+          </div>
+
+          ${revealed ? `
+            <div class="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-sm text-indigo-100 animate-fade-in">
+              <div class="text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1">Model Answer</div>
+              <div>${escapeHtml(q.modelAnswer)}</div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function renderResults() {
+      const { correctCount, total, pct, bySection } = getScoreSummary();
+
+      return `
+        <div class="my-auto bg-slate-900/90 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl animate-fade-in">
+          <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-500/15 border border-indigo-500/30 text-2xl font-bold text-indigo-300 mb-4">
+              ${pct}%
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mb-1">Exam Completed!</h2>
+            <p class="text-slate-400 text-sm sm:text-base">
+              You scored <span class="text-white font-semibold">${correctCount}</span> out of <span class="text-white font-semibold">${total}</span> • Best streak: <span class="text-amber-300 font-semibold">${state.bestStreak}</span>
+            </p>
+          </div>
+
+          <div class="mb-8">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-3">Breakdown by Topic</h3>
+            <div class="space-y-2.5">
+              ${Object.entries(bySection).map(([sec, stats]) => {
+                const secPct = Math.round((stats.correct / stats.total) * 100);
+                return `
+                  <div class="bg-slate-800/60 border border-slate-700/70 rounded-xl p-3.5">
+                    <div class="flex items-center justify-between text-sm mb-1.5">
+                      <span class="font-medium text-slate-200">${escapeHtml(sec)}</span>
+                      <span class="text-slate-300 font-semibold">${stats.correct}/${stats.total} (${secPct}%)</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-400" style="width: ${secPct}%"></div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800">
+            <button
+              id="change-topic-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer"
+            >
+              Change Topic / Settings
+            </button>
+            <button
+              id="retry-exam-btn"
+              type="button"
+              class="px-6 py-2.5 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 transition cursor-pointer"
+            >
+              Practice Again
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function bindEvents() {
+      if (state.screen === "setup") {
+        document.querySelectorAll(".section-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.selectedSection = btn.getAttribute("data-section");
+            state.startIndex = 0;
+            render();
+          });
+        });
+
+        const startSelect = document.getElementById("start-q-select");
+        if (startSelect) {
+          startSelect.addEventListener("change", (e) => {
+            state.startIndex = Number(e.target.value);
+            render();
+          });
+        }
+
+        const shuffleBtn = document.getElementById("toggle-shuffle-btn");
+        if (shuffleBtn) {
+          shuffleBtn.addEventListener("click", () => {
+            state.shuffleOrder = !state.shuffleOrder;
+            render();
+          });
+        }
+
+        const startBtn = document.getElementById("start-exam-btn");
+        if (startBtn) startBtn.addEventListener("click", startExam);
+      } else if (state.screen === "exam") {
+        document.querySelectorAll(".choice-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const letter = btn.getAttribute("data-choice");
+            selectAnswer(letter);
+          });
+        });
+
+        const writtenInput = document.getElementById("written-answer-input");
+        if (writtenInput) {
+          writtenInput.addEventListener("input", (e) => saveWrittenDraft(e.target.value));
+        }
+
+        const revealBtn = document.getElementById("reveal-model-btn");
+        if (revealBtn) revealBtn.addEventListener("click", revealWrittenModel);
+
+        const rightBtn = document.getElementById("self-right-btn");
+        if (rightBtn) rightBtn.addEventListener("click", () => gradeWrittenSelfCheck("right"));
+
+        const wrongBtn = document.getElementById("self-wrong-btn");
+        if (wrongBtn) wrongBtn.addEventListener("click", () => gradeWrittenSelfCheck("wrong"));
+
+        const nextBtn = document.getElementById("next-q-btn");
+        if (nextBtn) nextBtn.addEventListener("click", nextQuestion);
+
+        const prevBtn = document.getElementById("prev-q-btn");
+        if (prevBtn) prevBtn.addEventListener("click", prevQuestion);
+
+        const backBtn = document.getElementById("back-setup-btn");
+        if (backBtn) {
+          backBtn.addEventListener("click", () => {
+            state.screen = "setup";
+            render();
+          });
+        }
+      } else if (state.screen === "results") {
+        const retryBtn = document.getElementById("retry-exam-btn");
+        if (retryBtn) retryBtn.addEventListener("click", startExam);
+
+        const changeBtn = document.getElementById("change-topic-btn");
+        if (changeBtn) {
+          changeBtn.addEventListener("click", () => {
+            state.screen = "setup";
+            render();
+          });
+        }
+      }
+    }
+
+    function render() {
+      const container = document.getElementById("app");
+      if (state.screen === "setup") {
+        container.innerHTML = renderSetup();
+      } else if (state.screen === "exam") {
+        container.innerHTML = renderExam();
+      } else {
+        container.innerHTML = renderResults();
+      }
+      bindEvents();
+    }
+
+    render();
+  </script>
+</body>
+</html>
